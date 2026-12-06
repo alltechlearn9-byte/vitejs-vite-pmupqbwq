@@ -11,7 +11,7 @@ const categories = [
   'Saree',
   'Lehenga',
   'Kurti',
-  'Gown',
+  'Gown',   
   'Frock',
   'Blouse',
   'Other',
@@ -34,6 +34,12 @@ function App() {
   const [image, setImage] = useState<string | null>(null);
   const [fileName, setFileName] = useState('');
   const [message, setMessage] = useState('');
+  const [prompts, setPrompts] = useState<{
+    photography: string;
+    video: string;
+  } | null>(null);
+  
+  const [copied, setCopied] = useState('');
 
   const filteredModels = models.filter((m) => m.type === age);
 
@@ -52,10 +58,53 @@ function App() {
       setMessage('Please upload a garment photo first.');
       return;
     }
-
-    setMessage(
-      'Your selections are ready! AI generation will be connected in the next development phase.'
-    );
+  
+    const photographyPrompt = `
+  Create a premium ${style} fashion photography campaign.
+  
+  Garment category: ${category}
+  Target model: ${age}
+  Selected model: Model ${model}
+  
+  Use the uploaded garment photo as the primary reference.
+  
+  IMPORTANT GARMENT PRESERVATION RULES:
+  - Preserve the original garment design.
+  - Maintain original colours and fabric texture.
+  - Preserve embroidery, zari and borders.
+  - Do not change neckline or sleeve design.
+  - Do not invent additional patterns.
+  - Keep the garment visually faithful to the reference.
+  
+  Create professional luxury boutique advertising photography.
+  Use elegant lighting and a premium fashion campaign background.
+  `;
+  
+    const videoPrompt = `
+  Create a cinematic boutique fashion advertisement.
+  
+  Style: ${style}
+  Garment: ${category}
+  Target model: ${age}
+  Selected model: Model ${model}
+  
+  Use the uploaded garment image as the visual reference.
+  
+  Preserve the original garment colours, embroidery,
+  zari, borders, neckline, sleeves and fabric texture.
+  
+  Show elegant natural model movements.
+  Use cinematic camera movement and premium lighting.
+  Create a luxury fashion advertising atmosphere.
+  Do not redesign or alter the garment.
+  `;
+  
+    setPrompts({
+      photography: photographyPrompt,
+      video: videoPrompt,
+    });
+  
+    setMessage('Your AI campaign prompts are ready!');
   };
 
   return (
@@ -332,6 +381,34 @@ function App() {
             ✨ Generate {mode}
           </button>
 
+          {prompts && (
+  <div className="message">
+    <h3>AI Photography Prompt</h3>
+    <p style={{ whiteSpace: 'pre-wrap' }}>{prompts.photography}</p>
+    <button
+      className="option"
+      onClick={() => {
+        navigator.clipboard.writeText(prompts.photography);
+        setCopied('Photography prompt copied!');
+      }}
+    >
+      Copy Photography Prompt
+    </button>
+
+    <h3>Google Flow Video Prompt</h3>
+    <p style={{ whiteSpace: 'pre-wrap' }}>{prompts.video}</p>
+    <button
+      className="option"
+      onClick={() => {
+        navigator.clipboard.writeText(prompts.video);
+        setCopied('Video prompt copied!');
+      }}
+    >
+      Copy Video Prompt
+    </button>
+    {copied && <p>{copied}</p>}
+  </div>
+)}
           {message && <div className="message">{message}</div>}
         </section>
 
