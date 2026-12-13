@@ -182,3 +182,12 @@
     border-right-color: var(--border);
   }
 }
+.model-photo {
+  width: 70px;
+  height: 90px;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 10px;
+  display: block;
+  margin: 0 auto 8px;
+}

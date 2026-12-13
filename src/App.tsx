@@ -1,16 +1,17 @@
 import { useState, type ChangeEvent } from 'react';
+import './App.css';
 
 type AgeGroup = 'Adult' | 'Teen' | 'Child';
 type CreationMode = 'Photography' | 'Video';
 type OutputFormat = 'Post' | 'Status';
 
 const models = [
-  { id: 1, name: 'Model 01', emoji: '👩🏻', type: 'Adult' },
-  { id: 2, name: 'Model 02', emoji: '👩🏽', type: 'Adult' },
-  { id: 3, name: 'Model 03', emoji: '👩🏻', type: 'Teen' },
-  { id: 4, name: 'Model 04', emoji: '👩🏽', type: 'Teen' },
-  { id: 5, name: 'Model 05', emoji: '👧🏻', type: 'Child' },
-  { id: 6, name: 'Model 06', emoji: '👧🏽', type: 'Child' },
+  { id: 1, name: 'Model 01', emoji: '👩🏻', image: '/Model%2001.png', type: 'Adult' },
+  { id: 2, name: 'Model 02', emoji: '👩🏻', image: '/Model%2002.png', type: 'Adult' },
+  { id: 3, name: 'Model 03', emoji: '👩🏻', image: '/Model%2003.png', type: 'Teen' },
+  { id: 4, name: 'Model 04', emoji: '👩🏻', image: '/Model%2004.png', type: 'Teen' },
+  { id: 5, name: 'Model 05', emoji: '👧🏻', image: '/Model%2005.png', type: 'Child' },
+  { id: 6, name: 'Model 06', emoji: '👧🏻', image: '/Model%2006.png', type: 'Child' },
 ];
 
 const categories = [
@@ -653,7 +654,16 @@ Create a polished luxury boutique fashion advertisement.
                   setPrompts(null);
                 }}
               >
-                <span className="model-emoji">{item.emoji}</span>
+                {item.image ? (
+  <img
+    src={item.image}
+    alt={item.name}
+    className="model-photo"
+  />
+) : (
+  <span className="model-emoji">{item.emoji}</span>
+)}
+
                 {item.name}
                 <br />
                 <small>{item.type} Model</small>
